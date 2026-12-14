@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "postgres": {
+      "type": "stdio",
+      "command": "pg-mcp-server",
+      "env": {
+        "PG_MCP_DSN": "postgresql://readonly_user:password@localhost:5432/mcpdemo"
+      }
+    }
+  }
+}

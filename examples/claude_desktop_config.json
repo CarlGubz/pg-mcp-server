@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "uvx",
+      "args": ["--from", "pg-mcp-server-safe", "pg-mcp-server"],
+      "env": {
+        "PG_MCP_DSN": "postgresql://readonly_user:password@localhost:5432/mcpdemo",
+        "PG_MCP_MAX_ROWS": "200",
+        "PG_MCP_ALLOWED_SCHEMAS": "public"
+      }
+    }
+  }
+}

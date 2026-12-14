@@ -1,0 +1,19 @@
+# Demo database with sample data. `docker compose up -d`, then point PG_MCP_DSN at it.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mcpdemo
+    ports: ["5432:5432"]
+    volumes:
+      - ./examples/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+
+  # Optional: run the server over streamable HTTP at http://localhost:8000/mcp
+  mcp:
+    build: .
+    command: ["pg-mcp-server", "--http", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      PG_MCP_DSN: postgresql://postgres:postgres@db:5432/mcpdemo
+    ports: ["8000:8000"]
+    depends_on: [db]

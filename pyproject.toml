@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pg-mcp-server-safe"   # pick a unique name before publishing to PyPI
+version = "1.0.0"
+description = "A safe, read-only PostgreSQL MCP server: schema discovery, guarded SELECT queries, masking and audit logs."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "postgresql", "ai", "llm", "agents"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp>=2.0",
+    "psycopg[binary]>=3.2",
+    "sqlglot>=25",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6"]
+
+[project.scripts]
+pg-mcp-server = "pg_mcp_server.server:main"
+
+[project.urls]
+Repository = "https://github.com/<your-username>/pg-mcp-server"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pg_mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 120
